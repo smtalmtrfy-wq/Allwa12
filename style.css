@@ -1,0 +1,284 @@
+/* أنماط عامة للتطبيق */
+:root {
+    --primary-color: #1a365d;
+    --secondary-color: #2d3748;
+    --success-color: #38a169;
+    --warning-color: #d69e2e;
+    --danger-color: #e53e3e;
+    --info-color: #3182ce;
+    --light-color: #f7fafc;
+    --dark-color: #1a202c;
+}
+
+body {
+    font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+    background-color: #f8f9fa;
+    direction: rtl;
+    text-align: right;
+}
+
+/* شريط التنقل */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* البطاقات */
+.card {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 2rem 0 rgba(58, 59, 69, 0.2);
+}
+
+.card-header {
+    border-bottom: 1px solid #e3e6f0;
+    background-color: #fff;
+}
+
+/* الأزرار */
+.btn {
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #2d3748;
+    border-color: #2d3748;
+}
+
+/* الجداول */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table th {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.075);
+}
+
+/* النماذج */
+.form-control {
+    border-radius: 5px;
+    border: 1px solid #d1d5db;
+    padding: 0.75rem 1rem;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(26, 54, 93, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* رؤوس الصفحات */
+.page-header {
+    padding: 1rem 0;
+    border-bottom: 1px solid #e3e6f0;
+    margin-bottom: 2rem;
+}
+
+/* التذييل */
+.footer {
+    margin-top: auto;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e3e6f0;
+}
+
+/* الألوان حسب الحالة */
+.status-present {
+    color: var(--success-color);
+    background-color: rgba(56, 161, 105, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+}
+
+.status-absent {
+    color: var(--danger-color);
+    background-color: rgba(229, 62, 62, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+}
+
+.status-leave {
+    color: var(--warning-color);
+    background-color: rgba(214, 158, 46, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+}
+
+/* الشارات */
+.badge {
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* الصور */
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+}
+
+/* الرسائل */
+.alert {
+    border: none;
+    border-radius: 5px;
+    padding: 1rem 1.5rem;
+}
+
+.alert-dismissible .btn-close {
+    padding: 1.25rem 1rem;
+}
+
+/* التنقل بين الصفحات */
+.pagination {
+    justify-content: center;
+}
+
+.page-link {
+    color: var(--primary-color);
+    border: 1px solid #d1d5db;
+}
+
+.page-link:hover {
+    color: var(--primary-color);
+    background-color: #f8f9fa;
+    border-color: #d1d5db;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* العناوين */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+/* الروابط */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+/* التنبيهات */
+.toast {
+    border-radius: 5px;
+    border: none;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* الوسوم */
+.tag {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin: 0.125rem;
+}
+
+.tag-primary {
+    background-color: rgba(26, 54, 93, 0.1);
+    color: var(--primary-color);
+}
+
+.tag-success {
+    background-color: rgba(56, 161, 105, 0.1);
+    color: var(--success-color);
+}
+
+.tag-warning {
+    background-color: rgba(214, 158, 46, 0.1);
+    color: var(--warning-color);
+}
+
+.tag-danger {
+    background-color: rgba(229, 62, 62, 0.1);
+    color: var(--danger-color);
+}
+
+/* الأيقونات */
+.icon-large {
+    font-size: 2rem;
+}
+
+.icon-medium {
+    font-size: 1.5rem;
+}
+
+/* التحميل */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.spinner {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* التجاوب */
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* الطباعة */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #dee2e6;
+    }
+}

@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+            </h1>
+            <p class="text-muted">مرحباً بك، {{ current_user.name }}</p>
+        </div>
+    </div>
+
+    <!-- بطاقات الإحصائيات -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                إجمالي الأفراد
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalPersonnel">
+                                {{ stats.total_personnel }}
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                الحضور اليوم
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="presentToday">
+                                {{ stats.present_today }}
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                الإجازات النشطة
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeLeaves">
+                                {{ stats.active_leaves }}
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-plane fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                نسبة الحضور
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="attendanceRate">
+                                {{ stats.attendance_rate }}%
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-percentage fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصف الثاني -->
+    <div class="row">
+        <!-- مخطط الحضور -->
+        <div class="col-xl-8 col-lg-7 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-chart-line"></i> الحضور خلال الأسبوع
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="attendanceChart" width="100%" height="40"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- الإجازات النشطة -->
+        <div class="col-xl-4 col-lg-5 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-warning">
+                        <i class="fas fa-plane"></i> الإجازات النشطة
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>تاريخ الانتهاء</th>
+                                    <th>الأيام المتبقية</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for leave in active_leaves %}
+                                <tr>
+                                    <td>{{ leave.person.name }}</td>
+                                    <td>{{ leave.end_date.strftime('%Y-%m-%d') }}</td>
+                                    <td>
+                                        {% set remaining = (leave.end_date - today).days %}
+                                        {% if remaining <= 3 %}
+                                            <span class="badge bg-danger">{{ remaining }}</span>
+                                        {% elif remaining <= 7 %}
+                                            <span class="badge bg-warning">{{ remaining }}</span>
+                                        {% else %}
+                                            <span class="badge bg-success">{{ remaining }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="3" class="text-center">لا توجد إجازات نشطة</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصف الثالث -->
+    <div class="row">
+        <!-- آخر التحديثات -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-info">
+                        <i class="fas fa-history"></i> آخر التحديثات
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        {% for person in recent_updates %}
+                        <a href="{{ url_for('view_personnel', id=person.id) }}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ person.name }}</h6>
+                                <small>{{ person.updated_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                            </div>
+                            <p class="mb-1">الرقم العسكري: {{ person.military_number }}</p>
+                            <small>{{ person.battalion }} - {{ person.company }}</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الحضور حسب الكتيبة -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-success">
+                        <i class="fas fa-chart-pie"></i> الحضور حسب الكتيبة
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="battalionChart" width="100%" height="50"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    // تحديث الإحصائيات تلقائياً كل دقيقة
+    function updateStats() {
+        $.getJSON("{{ url_for('dashboard_stats') }}", function(data) {
+            $('#totalPersonnel').text(data.total_personnel);
+            $('#presentToday').text(data.present_today);
+            $('#activeLeaves').text(data.active_leaves);
+            $('#attendanceRate').text(data.attendance_rate + '%');
+        });
+    }
+    
+    // تحديث أولي
+    updateStats();
+    
+    // تحديث كل دقيقة
+    setInterval(updateStats, 60000);
+    
+    // مخطط الحضور
+    var ctx = document.getElementById('attendanceChart').getContext('2d');
+    var attendanceChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
+            datasets: [{
+                label: 'عدد الحاضرين',
+                data: [65, 59, 80, 81, 56, 55, 40],
+                borderColor: '#4e73df',
+                backgroundColor: 'rgba(78, 115, 223, 0.05)',
+                pointBackgroundColor: '#4e73df',
+                pointBorderColor: '#4e73df',
+                pointHoverBackgroundColor: '#4e73df',
+                pointHoverBorderColor: '#4e73df',
+                fill: true
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    rtl: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 10
+                    }
+                }
+            }
+        }
+    });
+    
+    // مخطط الكتائب
+    var battalionCtx = document.getElementById('battalionChart').getContext('2d');
+    var battalionChart = new Chart(battalionCtx, {
+        type: 'doughnut',
+        data: {
+            labels: [
+                {% for item in attendance_by_battalion %}
+                    '{{ item[0] or "غير محدد" }}',
+                {% endfor %}
+            ],
+            datasets: [{
+                data: [
+                    {% for item in attendance_by_battalion %}
+                        {{ item[1] }},
+                    {% endfor %}
+                ],
+                backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'],
+                hoverBackgroundColor: ['#2e59d9', '#17a673', '#2c9faf', '#f4b619', '#e02d1b'],
+                hoverBorderColor: "rgba(234, 236, 244, 1)",
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'left',
+                    rtl: true,
+                    labels: {
+                        padding: 20
+                    }
+                }
+            },
+            cutout: '70%',
+        }
+    });
+});
+</script>
+{% endblock %}
